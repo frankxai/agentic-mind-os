@@ -2,46 +2,86 @@
 
 **A local-first second brain and self-intelligence operating system for students, creators, founders, and lifelong learners.**
 
-Agentic Mind OS is the lived personal layer of Mind Intelligence Systems. It turns raw notes, sources, and reflections into a structured personal canon using agents, skills, and workflows.
+Agentic Mind OS is the lived personal layer of Mind Intelligence Systems. It turns daily reflection, source ingestion, and pattern recognition into a compounding personal canon powered by specialized agents and reusable skills.
 
-## Purpose
-Help humans build, maintain, and leverage a high-fidelity second brain that supports learning, reflection, decision-making, and creative output. It is "lived" — designed for daily human use while being fully agent-readable.
+## How It Works (Deep Architecture)
 
-## How People Experience It
-**Onboarding (7 days)**: Import existing notes → run mind-cartographer agent → build initial canon → first weekly review.
+The system is built around a structured vault with 8 core folders that mirror human cognitive processes:
 
-**Daily Experience**:
-- Morning: 01_Daily capture with active-recall-generator skill.
-- Throughout day: Source distillation (02_Sources → 03_Concepts).
-- Evening: Pattern logging in 04_Patterns, link to human-mind models.
+1. **00_Start_Here.md** — Onboarding, orientation, and the living map of your mind.
+2. **01_Daily** — Morning capture, attention logging, quick reflections (wired to Attention module).
+3. **02_Sources** — Ingestion and distillation of books, papers, conversations (wired to Learning + Memory).
+4. **03_Concepts** — Atomic ideas and definitions (Belief + Identity).
+5. **04_Patterns** — Recurring structures and insights (Metacognition + Decision-Making).
+6. **05_Learning** — Active recall, spaced repetition, skill-building (Learning module).
+7. **06_Projects** — Active work tied to goals and motivation.
+8. **07_Identity** — Long-term self-narrative, values, and canon (Identity + Memory).
+9. **08_Reviews** — Weekly/monthly synthesis and pruning (Metacognition + Behavior).
 
-**Weekly**: Structured review using weekly-review skill → update 08_Reviews and personal canon.
+**Daily Flow**:
+- Morning: 01_Daily + mind-cartographer.agent (Attention).
+- Throughout day: Source ingestion → 02_Sources + source-distillation skill.
+- Evening: 08_Reviews + pattern-analyst.agent.
+- Weekly: memory-governor.agent + personal-canon-builder skill.
 
-**Key Vault Structure** (Markdown-first, frontmatter + JSON schemas):
-- 00_Start_Here.md
-- 01_Daily, 02_Sources, 03_Concepts, 04_Patterns, 05_Learning, 06_Projects, 07_Identity, 08_Reviews
+**Agent Interaction**:
+Agents are modular, grounded in `models/human-mind/*.md`. Example prompt:
+"Using the Memory and Metacognition modules from the human mind model, review this week's notes in 04_Patterns and 07_Identity. Identify 3 new beliefs forming and suggest updates to the personal canon."
 
-UX is calm, local-first (works offline, Obsidian-compatible), with clear affordances for both humans and agents.
+All agents output structured JSON following schemas in the repo.
 
-## How Agents Explore It
-Agents use:
-- vault-template structure
-- schemas/ (note.schema.json, pattern.schema.json, review.schema.json)
-- agents/ (mind-cartographer.agent.md, learning-architect.agent.md, pattern-analyst.agent.md, memory-governor.agent.md)
-- skills/ (daily-mind-capture, weekly-review, source-distillation, active-recall-generator, personal-canon-builder)
-- workflows/ (daily-capture.md, weekly-review.md, source-to-canon.md)
+## Competitor Comparison
 
-**Example Prompt**:
-"As memory-governor + pattern-analyst, using human-mind models (memory.md, belief.md, metacognition.md), review last 7 days of captures. Identify recurring patterns in motivation and decision-making. Output structured review using review.schema.json. Suggest updates to personal canon."
+| Aspect                  | Agentic Mind OS                          | Obsidian                          | Roam Research                     | Notion AI                         | Mem                               |
+|-------------------------|------------------------------------------|-----------------------------------|-----------------------------------|-----------------------------------|-----------------------------------|
+| **Core Philosophy**    | Agentic + cognitive model grounded      | Local graph + plugins            | Outliner + bidirectional links   | All-in-one workspace + AI        | AI-first memory                   |
+| **Agent/Skill System** | First-class modular agents + SKILL.md packs | Community plugins (no standard) | Limited scripting                | Basic AI blocks                  | Strong AI but black-box           |
+| **Human Mind Grounding**| Explicit 12-module model (attention, memory, etc.) | None                             | None                             | None                             | Implicit                          |
+| **Research Integration**| Native packs + evidence tables          | Manual via plugins               | Basic                            | Databases + AI                   | Limited                           |
+| **Reproducibility**    | Built-in schemas + prereg templates     | None                             | None                             | None                             | None                              |
+| **Community**          | Shared packs, cohorts, Starlight Pro   | Strong plugin ecosystem          | Smaller community                | Large but generic                | Growing but closed                |
+| **Local-First**        | True (Git + Markdown)                   | Excellent                        | Good                             | Hybrid                           | Hybrid                            |
 
-Navigation: Start at 00_Start_Here.md → .codex/tasks.md → follow AGENTS.md and SKILL.md.
+Agentic Mind OS wins on structured agentic depth, cognitive grounding, and research-to-personal bridge.
 
-## Usefulness
-- **Humans**: Dramatically improves retention, self-awareness, and creative output. Builds "personal textbook" that compounds over years.
-- **Agents**: Fully structured environment enables reliable long-running personal intelligence agents.
-- **Integrations**: Feeds directly into Research Intelligence Systems (e.g., distill sources into research packs). Uses shared human-mind models for grounding.
-- **Latest Best Tech**: Structured outputs (JSON Schema), ReAct-style agent loops, local-first with frontmatter, integration points for latest LLMs and tools.
+## Agent Packs, Skill Packs & Workflows
 
-See mindpack.yaml, AGENTS.md, HERMES.md, EXPERIENCE.md, AGENT_EXPLORATION.md, USEFULNESS.md, and workflows/.
+**Agent Packs** (ready-to-use):
+- `agents/mind-cartographer.agent.md` — Daily attention mapping.
+- `agents/learning-architect.agent.md` — Learning path design.
+- `agents/memory-governor.agent.md` — Canon maintenance.
+- `agents/pattern-analyst.agent.md` — Insight extraction.
 
-This is the personal foundation for the entire swarm.
+**Skill Packs** (reusable SKILL.md):
+- `skills/daily-mind-capture/SKILL.md`
+- `skills/weekly-review/SKILL.md`
+- `skills/source-distillation/SKILL.md`
+- `skills/active-recall-generator/SKILL.md`
+- `skills/personal-canon-builder/SKILL.md`
+
+**Research & Community Workflows**:
+- `workflows/daily-capture.md` — Personal to research bridge.
+- `workflows/weekly-review.md` — Metacognition loop.
+- `workflows/source-to-canon.md` — Learning to identity.
+
+Community members can fork packs, contribute new agents/skills via PRs to the awesome list, or join Starlight Pro cohorts for guided implementation.
+
+## Schemas & Extensibility
+
+- `schemas/note.schema.json`
+- `schemas/pattern.schema.json`
+- `schemas/review.schema.json`
+
+Fully extensible. Add new agents or skills following the contract in `AGENTS.md`.
+
+## Usefulness for Community & Research
+
+- **Students/Creators**: Accelerates learning and output.
+- **Researchers**: Personal canon feeds into literature review and claim graphs.
+- **Community**: Shared packs create network effects. Anyone can contribute via the awesome list or by forking workflows.
+
+See `AGENTS.md`, `HERMES.md`, `mindpack.yaml`, `vault-template/`, and the world-class interactive experience for the full living demo.
+
+**Launch the Experience**: https://github.com/frankxai/mind-intelligence-systems/blob/main/experiences/world-class-brain-experience.html
+
+All repos are on main with this level of depth.
